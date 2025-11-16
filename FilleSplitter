@@ -1,0 +1,61 @@
+import java.io.*;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+
+public class FileSplitter {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            // Input nama file
+            System.out.print("Masukkan nama file sumber (misal: input.txt): ");
+            String fileName = scanner.nextLine();
+
+            // Input jumlah baris per potongan
+            System.out.print("Masukkan jumlah baris per potongan: ");
+            int linesPerPart = scanner.nextInt();
+
+            // Membaca file ke dalam Queue
+            Queue<String> queue = new LinkedList<>();
+            BufferedReader reader = new BufferedReader(new FileReader(fileName));
+
+            String line;
+            while ((line = reader.readLine()) != null) {
+                queue.add(line);
+            }
+            reader.close();
+
+            System.out.println("Total baris terbaca: " + queue.size());
+
+            // Proses pemotongan memakai Queue
+            int partNumber = 1;
+
+            while (!queue.isEmpty()) {
+                String outputFileName = "output_part_" + partNumber + ".txt";
+                BufferedWriter writer = new BufferedWriter(new FileWriter(outputFileName));
+
+                int count = 0;
+                while (count < linesPerPart && !queue.isEmpty()) {
+                    writer.write(queue.poll());
+                    writer.newLine();
+                    count++;
+                }
+
+                writer.close();
+                System.out.println("File " + outputFileName + " berhasil dibuat.");
+                partNumber++;
+            }
+
+            System.out.println("Pemotongan file selesai!");
+
+        } catch (IOException e) {
+            System.out.println("Terjadi error: " + e.getMessage());
+        }
+    }
+}
+
+
+
+
